@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARA</title>
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1> Dice Game</h1>
+            <p class="subtitle" id="subtitle"></p>
+        </div>
+
+        <div class="players-section">
+            <!-- Player 1 -->
+            <div class="player-card player1-card active" id="player1Card">
+                <div class="player-header">
+                    <h3>👤 Player 1</h3>
+                    <div class="current-turn">Your turn!</div>
+                </div>
+                <div class="player-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total Score:</span>
+                        <span id="player1Total" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Current Turn:</span>
+                        <span id="player1Current" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Player 2 -->
+            <div class="player-card player2-card" id="player2Card">
+                <div class="player-header">
+                    <h3>👤 Player 2</h3>
+                    <div class="current-turn">Waiting...</div>
+                </div>
+                <div class="player-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total Score:</span>
+                        <span id="player2Total" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Current Turn:</span>
+                        <span id="player2Current" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dice-container">
+
+            <div class="dice" id="dice">
+                <div class="dice-face">
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <div class="dice2" id="dice2">
+                <div class="dice-face2">
+                    <span class="dot2"></span>
+                </div>
+            </div>
+        </div>
+            <div class="controls">
+            <button id="rollBtn" class="btn btn-roll">
+                Roll Dice
+            </button>
+            <button id="holdBtn" class="btn btn-hold">
+                Hold
+            </button>                
+        </div>
+
+        <div id="resultMessage" class="result-message"></div>
+
+        </div>
+    </div>
+    </body>
+    </html>
