@@ -132,6 +132,7 @@ async function rollDice2() {
 document.getElementById('rollBtn').addEventListener('click', async () => {
     if (!gameState.gameActive || gameState.rolling) return;
     
+    const player = gameState.players[gameState.currentPlayer];
     document.getElementById('resultMessage').textContent = '';
     
     const roll = await rollDice();
@@ -140,10 +141,10 @@ document.getElementById('rollBtn').addEventListener('click', async () => {
     
     if (roll === roll2) {
         // Lost turn
-        gameState.players[gameState.currentPlayer].current = 0;
         showMessage(` הטלת דאבל! איבדת את כל ניקוד התור!`, 'error');
         
         await new Promise(resolve => setTimeout(resolve, 2000));
+        player.current = 0
         switchPlayer();
     } else {
         // Add to current
@@ -151,6 +152,9 @@ document.getElementById('rollBtn').addEventListener('click', async () => {
         gameState.players[gameState.currentPlayer].current += roll2;
         updateDisplay();
         showMessage(` הטלת ${roll } ו  ${roll2} ביחד ${roll + roll2}!`, 'info');
+           if ((player.total + player.current) >= gameState.winPoint){
+            endGame()
+        }
     }
 });
 
@@ -194,13 +198,10 @@ async function switchPlayer() {
 // End game
 function endGame() {
     gameState.gameActive = false;
+     const player = gameState.players[gameState.currentPlayer];
+    const winnerName = gameState.currentPlayer === 0 ? 'שחקן 1' :  'שחקן 2';
     
-    const winner = gameState.players[gameState.currentPlayer];
-    const winnerName = gameState.currentPlayer === 0 ? 
-        'שחקן 1' : 
-        (gameState.gameMode === 'pvc' ? 'המחשב' : 'שחקן 2');
-    
-    showMessage(` ${winnerName} ניצח עם ${winner.total} נקודות!`, 'success');
+    showMessage(` ${winnerName} ניצח עם יותר ב${(player.current + player.total) - gameState.winPoint} נקודות כי Current + Total:,`, 'success');
     
     
 }
@@ -214,7 +215,4 @@ function showMessage(text, type = 'info') {
     messageEl.style.display = 'block';
 }
 
-// Initialize
-updateDisplay();
-drawDice(1);
-drawDice2(1)
+
